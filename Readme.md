@@ -22,6 +22,47 @@
 
 ---
 
+## 🔧 Prerequisites
+
+Before starting this curriculum, make sure you have:
+
+- **Java 17+ JDK** installed ([download here](https://adoptium.net/))
+- **A code editor** — VS Code (with the Java Extension Pack) or IntelliJ IDEA Community Edition
+- **Basic computer literacy** — comfortable navigating files, running terminal commands, and installing software
+
+No prior Java or programming experience required.
+
+---
+
+## 🏗️ What You Will Build
+
+By completing this curriculum you will have built:
+
+1. **ATM Simulator** — a console app modeling deposits, withdrawals, and balance checks using OOP
+2. **Bank Account System** — multi-account management with inheritance, interfaces, and encapsulation
+3. **RPG Character Engine** — polymorphic character classes with abilities, stats, and combat logic
+4. **File-Based To-Do App** — a persistent task manager using File I/O and serialization
+5. **Concurrent Download Manager** — a multi-threaded downloader using Executors and async tasks
+6. **Data Processing Pipeline** — a functional-style pipeline using lambdas, streams, and collectors
+7. **Design Pattern Showcase** — implementations of Singleton, Factory, Strategy, Observer, and Builder patterns
+
+---
+
+## 🎯 Learning Outcomes
+
+After completing the full curriculum you will be able to:
+
+1. Write clean, idiomatic Java following industry naming and style conventions
+2. Design object-oriented systems using inheritance, interfaces, and the four OOP pillars
+3. Select the correct data structure (List, Set, Map, Queue) for a given performance requirement
+4. Handle errors gracefully using checked/unchecked exceptions and custom exception hierarchies
+5. Write unit and integration tests with JUnit 5 and Mockito
+6. Apply common design patterns (Singleton, Factory, Strategy, Observer, Builder) to real problems
+7. Use functional programming features — lambdas, streams, and method references — to write concise data-processing code
+8. Build and package a Java application with Maven and deploy it as a Docker container
+
+---
+
 ## 🗺️ The Learning Path
 
 ```mermaid
@@ -36,7 +77,9 @@ graph TD
     H --> I[08 Concurrency]
     I --> J[09 Design Patterns]
     J --> K[10 Build & Deploy]
-    K --> L((Mastery Achieved))
+    K --> M[11 Functional Programming]
+    M --> N[12 Collections Framework]
+    N --> L((Mastery Achieved))
 
     style A fill:#f9f,stroke:#333,stroke-width:2px
     style C fill:#bbf,stroke:#333,stroke-width:4px
@@ -49,18 +92,20 @@ graph TD
 
 Designed to be consumed in order. Each folder contains a detailed **Lesson Plan (README)**, **Refactored Examples**, and a **Challenge**.
 
-| Icon | Module | Key Concepts Covered | Difficulty |
-| :---: | :--- | :--- | :---: |
-| ☕ | **[01-Basics](./01-Basics)** | Syntax, Variables, Loops, Control Flow, `Scanner` | 🟢 Beginner |
-| 🧩 | **[02-OOP-Fundamentals](./02-OOP-Fundamentals)** | Classes, Objectives, Inheritance, Polymorphism, Encapsulation | 🟡 Intermediate |
-| 🚀 | **[03-Advanced-Concepts](./03-Advanced-Concepts)** | Packages, File I/O, Serialization, Swing GUI | 🟠 Advanced |
-| 📚 | **[04-Data-Structures](./04-Data-Structures)** | Arrays, ArrayLists, Big O Notation, HashSet | 🟠 Advanced |
-| 🛡️ | **[05-Exception-Handling](./05-Exception-Handling)** | Try-Catch-Finally, Custom Exceptions, Best Practices | 🔴 Expert |
-| 🔮 | **[06-Modern-Java-Features](./06-Modern-Java-Features)** | Records, Switch Expressions, Text Blocks, Sealed Classes | 🟣 Expert |
-| 🧪 | **[07-Testing-And-Quality](./07-Testing-And-Quality)** | JUnit 5, Mockito, SLF4J Mocking | 🔴 Professional |
-| ⚡ | **[08-Concurrency-Performance](./08-Concurrency-Performance)** | Threads, Executors, Async, Virtual Threads (Java 21) | 🔴 Professional |
-| 🏗️ | **[09-Design-Patterns](./09-Design-Patterns)** | Singleton, Factory, Strategy, Adapter | ⚫ Architect |
-| 🚢 | **[10-Build-And-Deploy](./10-Build-And-Deploy)** | Maven, Docker, JAR Manifests | ⚫ Architect |
+| Icon | Module | Key Concepts Covered | Difficulty | Est. Time |
+| :---: | :--- | :--- | :---: | :---: |
+| ☕ | **[01-Basics](./01-Basics)** | Syntax, Variables, Loops, Control Flow, `Scanner` | 🟢 Beginner | ~2 hrs |
+| 🧩 | **[02-OOP-Fundamentals](./02-OOP-Fundamentals)** | Classes, Inheritance, Polymorphism, Encapsulation, Interfaces | 🟡 Intermediate | ~3 hrs |
+| 🚀 | **[03-Advanced-Concepts](./03-Advanced-Concepts)** | Packages, File I/O, Serialization, Swing GUI | 🟠 Advanced | ~3 hrs |
+| 📚 | **[04-Data-Structures](./04-Data-Structures)** | Arrays, LinkedList, Stack, Queue, HashMap, Big O | 🟠 Advanced | ~4 hrs |
+| 🛡️ | **[05-Exception-Handling](./05-Exception-Handling)** | Try-Catch-Finally, Custom Exceptions, Best Practices | 🔴 Expert | ~2 hrs |
+| 🔮 | **[06-Modern-Java-Features](./06-Modern-Java-Features)** | Records, Switch Expressions, Text Blocks, Sealed Classes, Streams | 🟣 Expert | ~3 hrs |
+| 🧪 | **[07-Testing-And-Quality](./07-Testing-And-Quality)** | JUnit 5, Mockito, SLF4J Mocking | 🔴 Professional | ~3 hrs |
+| ⚡ | **[08-Concurrency-Performance](./08-Concurrency-Performance)** | Threads, Executors, Async, Virtual Threads (Java 21) | 🔴 Professional | ~4 hrs |
+| 🏗️ | **[09-Design-Patterns](./09-Design-Patterns)** | Singleton, Factory, Strategy, Adapter, Observer, Builder | ⚫ Architect | ~4 hrs |
+| 🚢 | **[10-Build-And-Deploy](./10-Build-And-Deploy)** | Maven, Docker, JAR Manifests | ⚫ Architect | ~3 hrs |
+| λ | **[11-Functional-Programming](./11-Functional-Programming)** | Lambdas, Functional Interfaces, Method References, Stream API | ⚫ Architect | ~4 hrs |
+| 🗂️ | **[12-Collections-Framework](./12-Collections-Framework)** | List/Set/Map/Queue implementations, Collections hierarchy, performance trade-offs | ⚫ Architect | ~4 hrs |
 
 ---
 

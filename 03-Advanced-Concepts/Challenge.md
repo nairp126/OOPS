@@ -1,80 +1,84 @@
-# 🔐 Challenge: The Secret Diary App
+# Challenge: Advanced Concepts
 
-**Topic**: Advanced Concepts (Swing GUI, File I/O, Exception Handling)
-
-## 📝 Problem Statement
-
-You are building a digital diary application.
-The app should allow the user to type their thoughts into a window and click a button to save them to a file on the computer.
-
-Key Features:
-
-1. **GUI**: A large text area to type in, and a "Save" button.
-2. **File I/O**: When "Save" is clicked, write the text to `my_secret_diary.txt`.
-3. **Feedback**: Show a message dialog saying "Entry Saved!" or "Error!" if something goes wrong.
+**Topic**: Packages, File I/O, Serialization, Swing GUI
 
 ---
 
-## 💻 Starter Code
+## 🟢 Beginner — The Secret Diary App
 
-Copy this code into `SecretDiary.java`.
+**Problem Statement**
 
-```java
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.io.*;
+Build a desktop diary application using Swing. The user types their thoughts into a text area and clicks a "Save" button to write the content to a file called `diary.txt`.
 
-public class SecretDiary {
-    public static void main(String[] args) {
-        JFrame frame = new JFrame("My Secret Diary");
-        frame.setSize(400, 300);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLayout(new BorderLayout());
+**Requirements**:
+1. Create a `JFrame` with a `JTextArea` (for typing) and a `JButton` labelled "Save Entry".
+2. When the button is clicked, write the text area's content to `diary.txt` using `FileWriter` inside a `try-with-resources` block.
+3. Show a `JOptionPane` message: `"Entry Saved!"` on success, or `"Error: <message>"` on failure.
 
-        // Step 1: Create the Text Area
-        JTextArea textArea = new JTextArea();
-        frame.add(new JScrollPane(textArea), BorderLayout.CENTER);
-
-        // Step 2: Create the Save Button
-        JButton saveBtn = new JButton("Save Entry");
-        frame.add(saveBtn, BorderLayout.SOUTH);
-
-        // Step 3: Add Logic
-        saveBtn.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String content = textArea.getText();
-                
-                // TODO 1: logical check - Don't save empty files!
-                if (content.trim().isEmpty()) {
-                    JOptionPane.showMessageDialog(frame, "Diary entry cannot be empty!");
-                    return;
-                }
-
-                // TODO 2: Write 'content' to "diary.txt"
-                // HINT: Use try-with-resources and FileWriter
-                try {
-                    // File writing logic here...
-                    // File file = new File("diary.txt");
-                    // ...
-                    
-                    JOptionPane.showMessageDialog(frame, "Saved successfully!");
-                } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(frame, "Error saving file: " + ex.getMessage());
-                }
-            }
-        });
-
-        frame.setVisible(true);
-    }
-}
-```
+**Acceptance Criteria**:
+- After clicking Save, opening `diary.txt` in a text editor shows exactly what was typed.
+- The app does not crash if the file cannot be written — it shows an error dialog instead.
+- The app does not crash if the text area is empty — show a `"Diary entry cannot be empty!"` dialog and do nothing.
 
 ---
 
-## ✅ Acceptance Criteria
+## 🟡 Intermediate — The Contact Book
 
-1. **Persistence**: After clicking Save, I should be able to open `diary.txt` on my computer and see what I typed.
-2. **Stability**: The app must not crash if I try to save.
-3. **User Experience**: The user must be notified (via `JOptionPane`) when the save is complete.
+**Problem Statement**
+
+Build a serializable contact book. A `Contact` class (with `name`, `phone`, and `email` fields) must be serializable. The app should let the user add contacts to a list, save the entire list to `contacts.ser`, and reload it when the app restarts.
+
+**Requirements**:
+1. Create a `Contact` class that implements `Serializable` with a `serialVersionUID`.
+2. Maintain an `ArrayList<Contact>` in memory.
+3. Provide a `saveContacts(List<Contact>, String filename)` method that serializes the list to a file.
+4. Provide a `loadContacts(String filename)` method that deserializes the list from the file (return an empty list if the file does not exist).
+5. Write a `main` method that loads existing contacts, adds one new contact, saves the list, then prints all contacts.
+
+**Acceptance Criteria**:
+- Running the program twice results in the contact list growing by one entry each run (contacts persist between runs).
+- If `contacts.ser` does not exist on the first run, the program starts with an empty list without throwing an exception.
+- The `serialVersionUID` is explicitly declared (not auto-generated).
+
+<details><summary>Hint</summary>
+
+- Use `ObjectOutputStream` wrapped around a `FileOutputStream` to serialize, and `ObjectInputStream` wrapped around a `FileInputStream` to deserialize.
+- Wrap the load logic in a `try-catch (FileNotFoundException)` to handle the missing-file case gracefully — return `new ArrayList<>()` from the catch block.
+- `ArrayList` itself implements `Serializable`, so you can write the whole list in one `writeObject()` call.
+
+</details>
+
+---
+
+## 🔴 Advanced — The Logged File Manager
+
+**Problem Statement**
+
+Build a Swing file manager that combines packages, file I/O, serialization, and GUI. The app lets the user browse for a text file, view its contents in a `JTextArea`, edit the text, and save it back. Every save action is recorded in a serializable `AuditLog` that persists between sessions.
+
+**Requirements**:
+1. Organise your code into at least two packages: `ui` (Swing components) and `io` (file and serialization logic).
+2. The `ui` package contains the `FileManagerApp` class with the Swing window.
+3. The `io` package contains:
+   - `FileService` — static methods `readFile(Path)` and `writeFile(Path, String)` using `BufferedReader`/`BufferedWriter`.
+   - `AuditLog` — a `Serializable` class holding a `List<String>` of log entries (each entry: `"[timestamp] Saved: <filename>"`).
+   - `AuditService` — static methods `loadLog(Path)` and `saveLog(AuditLog, Path)`.
+4. The Swing window has: a "Open File" button (uses `JFileChooser`), a `JTextArea` for content, a "Save" button, and a "View Audit Log" button that shows all log entries in a `JOptionPane`.
+5. On each save, append a new entry to the `AuditLog` and persist it to `audit.ser`.
+
+**Acceptance Criteria**:
+- Opening a `.txt` file displays its content in the text area.
+- Editing and saving writes the changes back to the original file.
+- Clicking "View Audit Log" shows all previous save events, including those from prior sessions.
+- The `ui` and `io` packages are in separate sub-folders with correct `package` declarations and `import` statements.
+- All file operations use `try-with-resources`; no streams are left open on exception.
+
+<details><summary>Hint</summary>
+
+- Use `JFileChooser` with `showOpenDialog(frame)` to let the user pick a file; it returns `JFileChooser.APPROVE_OPTION` if the user confirmed.
+- `Path` and `Files` from `java.nio.file` pair well with `BufferedReader`/`BufferedWriter`: `Files.newBufferedReader(path)` and `Files.newBufferedWriter(path)`.
+- For the timestamp, `java.time.LocalDateTime.now()` formatted with `DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")` gives a readable string.
+- The `AuditLog` class needs `serialVersionUID` and its inner `List<String>` must also be serializable (`ArrayList` is).
+- Remember: classes in different packages need explicit `import` statements — `import io.FileService;` etc.
+
+</details>
