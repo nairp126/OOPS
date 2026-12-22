@@ -123,7 +123,7 @@ Designed to be consumed in order. Each folder contains a detailed **Lesson Plan 
 1. **Clone the Repo**:
 
     ```bash
-    git clone https://github.com/yourusername/java-oop-mastery.git
+    git clone https://github.com/nairp126/OOPS.git
     ```
 
 2. **Navigate to a Module**:
