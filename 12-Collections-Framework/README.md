@@ -1,5 +1,7 @@
 # 12-Collections-Framework: Pick the Right Container
 
+> **Start here first:** [04-Data-Structures](../04-Data-Structures/README.md) covers how these structures work.
+
 The Java Collections Framework gives you a toolkit of ready-made data structures. Knowing which one to reach for — and why — is one of the most practical skills you can have as a Java developer.
 
 ---

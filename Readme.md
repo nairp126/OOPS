@@ -1,5 +1,5 @@
 
-![Java Version](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Java Version](https://img.shields.io/badge/Java-21%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Active_Course-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT%20%2B%20NO%20CLAUDE-blue?style=for-the-badge)
 ![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-ff69b4?style=for-the-badge)
@@ -26,7 +26,7 @@
 
 Before starting this curriculum, make sure you have:
 
-- **Java 17+ JDK** installed ([download here](https://adoptium.net/))
+- **Java 21 JDK** installed ([download here](https://adoptium.net/)). Virtual threads need 21 or newer, and the structured concurrency demo runs only on 21
 - **A code editor** — VS Code (with the Java Extension Pack) or IntelliJ IDEA Community Edition
 - **Basic computer literacy** — comfortable navigating files, running terminal commands, and installing software
 
@@ -95,7 +95,7 @@ Designed to be consumed in order. Each folder contains a detailed **Lesson Plan 
 | Icon | Module | Key Concepts Covered | Difficulty | Est. Time |
 | :---: | :--- | :--- | :---: | :---: |
 | ☕ | **[01-Basics](./01-Basics)** | Syntax, Variables, Loops, Control Flow, `Scanner` | 🟢 Beginner | ~2 hrs |
-| 🧩 | **[02-OOP-Fundamentals](./02-OOP-Fundamentals)** | Classes, Inheritance, Polymorphism, Encapsulation, Interfaces | 🟡 Intermediate | ~3 hrs |
+| 🧩 | **[02-OOP-Fundamentals](./02-OOP-Fundamentals)** | Classes, Inheritance, Polymorphism, Encapsulation, Interfaces, SOLID, Enums | 🟡 Intermediate | ~3 hrs |
 | 🚀 | **[03-Advanced-Concepts](./03-Advanced-Concepts)** | Packages, File I/O, Serialization, Swing GUI | 🟠 Advanced | ~3 hrs |
 | 📚 | **[04-Data-Structures](./04-Data-Structures)** | Arrays, LinkedList, Stack, Queue, HashMap, Big O | 🟠 Advanced | ~4 hrs |
 | 🛡️ | **[05-Exception-Handling](./05-Exception-Handling)** | Try-Catch-Finally, Custom Exceptions, Best Practices | 🔴 Expert | ~2 hrs |

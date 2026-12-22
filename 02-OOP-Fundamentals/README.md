@@ -52,6 +52,30 @@ Welcome to the **OOP Fundamentals** module! This is the heart of Java. Here we m
 
 ---
 
+### 5. SOLID Principles
+
+Five habits that keep classes easy to change.
+
+**Analogy**: A well-organised kitchen. Each tool has one job, you can add a new appliance without rewiring the house, and any standard plug fits any socket.
+
+| Letter | Principle | In one line |
+|---|---|---|
+| S | Single Responsibility | A class should have one reason to change |
+| O | Open/Closed | Add behaviour with new code, not by editing working code |
+| L | Liskov Substitution | A subtype must work wherever its parent is expected |
+| I | Interface Segregation | Prefer several small interfaces to one large one |
+| D | Dependency Inversion | Depend on interfaces, and pass implementations in |
+
+### 6. Enums
+
+A type with a fixed set of named values, such as days or subscription plans.
+
+**Analogy**: A traffic light. It can only be red, amber or green, and nothing else is allowed.
+
+Enums can have fields, constructors and methods. Use `EnumSet` and `EnumMap` to collect them.
+
+---
+
 ### Visual Aid — OOP Pillars Class Diagram
 
 ```mermaid
@@ -101,6 +125,12 @@ classDiagram
 | [EmployeePolymorphism.java](./06-Polymorphism/EmployeePolymorphism.java) | **Polymorphism** | Treats `Manager` and `Developer` as generic `PolyEmployee`s. |
 | [ShapePolymorphism.java](./06-Polymorphism/ShapePolymorphism.java) | **Runtime Polymorphism** | `Circle`, `Rectangle`, `Triangle` stored as `Shape[]`. Dynamic dispatch calls the correct `area()`. |
 | [InterfacePolymorphism.java](./06-Polymorphism/InterfacePolymorphism.java) | **Interface Polymorphism** | `Circle` and `Square` implement `Drawable` and `Resizable`. Unrelated classes unified by contracts. |
+| [SingleResponsibilityOpenClosed.java](./07-SOLID/SingleResponsibilityOpenClosed.java) | **SOLID: S and O** | Splits totalling from printing, and adds discounts without editing `Checkout`. |
+| [LiskovSubstitution.java](./07-SOLID/LiskovSubstitution.java) | **SOLID: L** | Models flying as a separate capability, so no bird has to throw an exception. |
+| [InterfaceSegregationDependencyInversion.java](./07-SOLID/InterfaceSegregationDependencyInversion.java) | **SOLID: I and D** | Injects a small `Sender` interface and swaps in a test double. |
+| [EnumBasics.java](./08-Enums/EnumBasics.java) | **Enums** | `values()`, `valueOf()` and exhaustive `switch`. |
+| [EnumWithBehaviour.java](./08-Enums/EnumWithBehaviour.java) | **Enum behaviour** | Constants with fields, a constructor and methods. |
+| [EnumCollections.java](./08-Enums/EnumCollections.java) | **EnumSet and EnumMap** | Collections built for enum keys. |
 
 ---
 

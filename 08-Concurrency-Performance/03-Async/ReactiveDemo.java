@@ -67,7 +67,7 @@ public class ReactiveDemo {
 
         // --- exceptionally: handle errors with a fallback ---
         CompletableFuture<String> withFallback = CompletableFuture
-            .supplyAsync(() -> { throw new RuntimeException("Service down"); })
+            .<String>supplyAsync(() -> { throw new RuntimeException("Service down"); })
             .exceptionally(ex -> "Fallback: " + ex.getMessage());
         System.out.println("exceptionally: " + withFallback.get());
 

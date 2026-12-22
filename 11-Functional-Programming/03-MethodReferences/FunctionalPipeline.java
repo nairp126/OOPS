@@ -5,6 +5,7 @@
 // Method references make stream pipelines more readable by replacing
 // verbose lambdas with concise references to existing methods.
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 

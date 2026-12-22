@@ -9,6 +9,10 @@
 // StructuredTaskScope.ShutdownOnFailure — cancel all if any task fails
 // StructuredTaskScope.ShutdownOnSuccess — cancel all once any task succeeds
 
+// This uses a preview API, so run it on Java 21 with preview features enabled:
+//   java --enable-preview --source 21 StructuredConcurrencyDemo.java
+// The API changed in later Java versions, where this file will not compile.
+
 import java.util.concurrent.StructuredTaskScope;
 
 public class StructuredConcurrencyDemo {

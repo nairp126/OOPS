@@ -1,5 +1,7 @@
 # 04-Data-Structures: Storing Data Efficiently
 
+> **Related:** [12-Collections-Framework](../12-Collections-Framework/README.md) goes further into Java's built-in lists, maps and queues.
+
 ## ⚡ Quick Reference
 
 - **Array** — fixed-size, O(1) random access; use when size is known upfront.

@@ -5,6 +5,7 @@
 // List is the most commonly used collection.  This file demonstrates
 // the full range of List operations beyond basic add/get.
 
+import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

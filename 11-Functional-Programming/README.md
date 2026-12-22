@@ -1,5 +1,7 @@
 # 11-Functional-Programming: Think in Functions
 
+> **Start here first:** [06-Modern-Java-Features](../06-Modern-Java-Features/README.md) introduces streams.
+
 Java 8 introduced a functional programming style that lets you treat behavior as data — passing functions around, composing them, and processing collections declaratively with the Stream API.
 
 ---

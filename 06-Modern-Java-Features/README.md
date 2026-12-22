@@ -1,5 +1,7 @@
 # 06-Modern-Java-Features: Java 17+
 
+> **Related:** [11-Functional-Programming](../11-Functional-Programming/README.md) goes further into lambdas and streams.
+
 Welcome to the **Modern Era**! Java has evolved massively since Java 8.  
 This module covers the "Game Changer" features introduced between Java 14 and Java 21 that make code cleaner, safer, and more expressive.
 

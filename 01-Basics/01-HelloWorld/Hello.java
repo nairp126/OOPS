@@ -15,9 +15,9 @@ public class Hello {
      */
     public static void main(String[] args) {
         // Instantiation: Creating a concrete object (student1) from the blueprint
-        // (HelloStudent).
+        // (Learner).
         // Here we use the "Default Constructor" which sets default values.
-        HelloStudent student1 = new HelloStudent();
+        Learner student1 = new Learner();
         System.out.println("Details of student1 (default constructor):");
         student1.displayInfo(); // Calling a method on the object to perform an action.
 
@@ -26,7 +26,7 @@ public class Hello {
         // Here we use the "Parameterized Constructor".
         // This allows us to inject specific state (Name: Alice, Age: 20) at the moment
         // of creation.
-        HelloStudent student2 = new HelloStudent("Alice", 20);
+        Learner student2 = new Learner("Alice", 20);
         System.out.println("Details of student2 (parameterized constructor):");
         student2.displayInfo();
     }
@@ -39,7 +39,7 @@ public class Hello {
  * Note: It is not public, so it can only be used within this package (default
  * package).
  */
-class HelloStudent {
+class Learner {
     // Member variables (Fields).
     // marked 'private' to enforce Encapsulation - only this class can access them
     // directly.
@@ -52,7 +52,7 @@ class HelloStudent {
      * However, defining one allows us to set safe default values (Unknown, 0) to
      * avoid null pointers later.
      */
-    public HelloStudent() {
+    public Learner() {
         this.name = "Unknown";
         this.age = 0;
     }
@@ -66,7 +66,7 @@ class HelloStudent {
      * @param name The name of the student.
      * @param age  The age of the student.
      */
-    public HelloStudent(String name, int age) {
+    public Learner(String name, int age) {
         this.name = name; // 'this.name' refers to the instance variable, 'name' refers to the parameter.
         this.age = age;
     }
